@@ -24,6 +24,8 @@ const client = new OpenAI({
 
 const MODEL = process.env.AI_MODEL || "openai/gpt-oss-120b:free";
 
+app.set("trust proxy", 1); 
+
 app.use(session({
   secret: process.env.SESSION_SECRET || "autoreach-secret-key",
   resave: false,
