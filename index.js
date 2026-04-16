@@ -28,7 +28,11 @@ app.use(session({
   secret: process.env.SESSION_SECRET || "autoreach-secret-key",
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }, // 1 day
+  cookie: {
+    secure: true,        // ← must be true on HTTPS (Render uses HTTPS)
+    sameSite: "none",    // ← required for cross-origin cookies
+    maxAge: 24 * 60 * 60 * 1000,
+  }, // 1 day
 }));
 
 const oauth2Client = new google.auth.OAuth2(
